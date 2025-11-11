@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Hospital Lab Scheduler (Real-Time)</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Hospital Lab Scheduler — Preparation (M1) → Analysis (M2)</h1>
+
+    <div class="panel">
+      <h2>Add new sample</h2>
+      <form id="addForm">
+        <input id="sample_name" placeholder="Sample name (e.g. S1 - Blood Test)" required>
+        <input id="prep_time" type="number" placeholder="Prep time (minutes)" required min="0">
+        <input id="analysis_time" type="number" placeholder="Analysis time (minutes)" required min="0">
+        <button type="submit">Add Sample</button>
+        <button id="clearAll" type="button" class="danger">Clear All</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Live Schedule</h2>
+      <div id="meta"></div>
+      <div id="sequenceDiv"></div>
+      <div id="tableDiv"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Gantt Timeline (M1 & M2)</h2>
+      <div id="gantt" style="width:100%;height:480px;"></div>
+    </div>
+  </div>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
